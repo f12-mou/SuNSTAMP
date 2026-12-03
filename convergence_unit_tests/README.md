@@ -34,15 +34,6 @@ $$
 E=\lVert X-WH\rVert_F^2+\lVert\lambda P-w_1\rVert_2^2
 $$
 
-E omits the penalty on columns 2…k and is not guaranteed to be monotone. `stopping_diagnostic()` is provided for reference only; the tests never use it.
-
-Updates as implemented (W first, then H):
-
-$$
-W\leftarrow W\odot\frac{XH^\top+\lambda\tilde P}{WHH^\top+W},\qquad
-H\leftarrow H\odot\frac{W^\top X}{W^\top W H}.
-$$
-
 ## 3. Theoretical property and assumptions
 
 The manuscript's supplementary proof gives the following monotone-descent result. It applies the Lee–Seung auxiliary-function argument row-wise to W, and uses the standard Lee–Seung argument for H.
