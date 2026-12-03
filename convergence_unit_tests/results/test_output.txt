@@ -1,0 +1,50 @@
+SuNSTAMP convergence unit tests
+started (UTC): 2026-12-03T01:54:26+00:00
+python 3.15.0 | numpy 2.5.5 | scipy 1.18.1 | macOS-26.6.2-arm64-arm-64bit-Mach-O
+seed 20261202 | problems 1000 | iterations 200 | rtol 1e-12 | atol 1e-12
+SuNSTAMP root: SuNSTAMP/ (resolved from repository layout)
+reference implementation: SuNSTAMP-AD/replicate_13_1/src/new_supervised_final_run.py (sha256 6d3353637f1a05d3...)
+  _initialize_nmf: lines 202-262
+  _multiplicative_update_w: lines 266-342
+  _multiplicative_update_h: lines 345-382
+  _fit_multiplicative_update: lines 385-559
+
+[T0] source identity: 20 script copies found; 20 identical to the reference in all 11 compared definitions
+[T1] driver equivalence: 20/20 bit-identical to original _fit_multiplicative_update (50 iterations, tol=0); 20/20 bit-identical between SuNSTAMP-AD/replicate_13_1/src/new_supervised_final_run.py and SuNSTAMP-AD/replicate_13_1/src/nmf_final_2.py
+[T2] main descent: 1000 problems x 200 iterations x 2 = 400000 half-step checks; objective increases beyond tolerance: 0; negative entries: 0; non-finite: 0; max J increase observed: 0.000e+00 (relative 0.000e+00)
+     largest signed change of J over all half-steps: -2.012e-06 (negative = every half-step decreased J); half-steps with exactly unchanged J: 0
+[E1] all-zero gene columns: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0; H columns exactly 0 after one H-update (next denominator 0 -> EPSILON safeguard) in 30/30
+[E2] init scaled by 0.001: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E2] init scaled by 1e-06: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E2] init scaled by 1e-10: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E3] lambda = 1e-08: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E3] lambda = 1e-06: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E3] lambda = 0.01: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E3] lambda = 1000: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E3] lambda = 10000: 30 cases, 12000 checks, violations 0, negative 0, non-finite 0
+[E4] shapes [(1, 1, 1), (1, 5, 1), (5, 1, 1), (2, 3, 4), (10, 7, 3), (25, 40, 8), (40, 3, 6)]: shape/dtype/finite correct in 7/7; original updates modify their input in place (W: 7/7, H: 7/7) -- drivers pass copies
+[E6] unchanged objective at exact fixed points: 30 (k=1) + 30 (k=3, zero unsupervised columns) cases; violations 0; max |J_end - J_start| = 2.318e-28
+[I1] negative P (assumption P>=0 violated): negative W after one update in 28/30 cases (expected: nonnegativity is not guaranteed)
+[I2] negative X (assumption X>=0 violated): negative factors in 30/30, objective increase or non-finite in 18/30 (no guarantee applies)
+[I3] zero initial entry (positive-initialization assumption violated): entry stays 0 in 30/30 (multiplicative updates cannot leave zero)
+[T5] negative control (wrong W-step = original x 1.5): 168/200 W-steps flagged as objective increases -> checker DETECTS increases
+[E5] nonnegativity over all valid-input runs: 0 negative-entry events in 532000 half-step checks
+
+Summary table (valid inputs)
+category                                 cases    checks violations
+T2 main descent                           1000    400000          0
+E1 all-zero gene columns                    30     12000          0
+E2 init x 0.001                             30     12000          0
+E2 init x 1e-06                             30     12000          0
+E2 init x 1e-10                             30     12000          0
+E3 lambda = 1e-08                           30     12000          0
+E3 lambda = 1e-06                           30     12000          0
+E3 lambda = 0.01                            30     12000          0
+E3 lambda = 1000                            30     12000          0
+E3 lambda = 10000                           30     12000          0
+E6a exact fixed point (k=1)                 30     12000          0
+E6b zero unsupervised columns (k=3)         30     12000          0
+TOTAL                                             532000          0
+
+runtime: 6.0 s
+RESULT: ALL VALID-INPUT TESTS PASSED

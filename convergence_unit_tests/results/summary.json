@@ -1,0 +1,846 @@
+{
+  "started_utc": "2026-12-03T01:54:26+00:00",
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "settings": {
+    "seed": 20261202,
+    "problems": 1000,
+    "iterations": 200,
+    "edge_cases_per_setting": 30,
+    "edge_iterations": 200,
+    "rtol": 1e-12,
+    "atol": 1e-12,
+    "violation_rule": "J_after - J_before > atol + rtol * max(|J_before|, |J_after|)",
+    "quick": false
+  },
+  "objective": "J(W,H) = ||X - WH||_F^2 + ||W - lambda * P e1^T||_F^2",
+  "implementation": {
+    "reference_script": "SuNSTAMP-AD/replicate_13_1/src/new_supervised_final_run.py",
+    "reference_sha256": "6d3353637f1a05d3f67f77ca0c6c131936aa5e2aa78d2fc46444cc309430d8d1",
+    "cv_script": "SuNSTAMP-AD/replicate_13_1/src/nmf_final_2.py",
+    "cv_sha256": "0595d2400985af4ed060d0fa2a56a599959a8326c69e66727fbf762675087f6f",
+    "line_ranges": {
+      "EPSILON": [
+        20,
+        20
+      ],
+      "safe_sparse_dot": [
+        33,
+        86
+      ],
+      "squared_norm": [
+        88,
+        108
+      ],
+      "norm": [
+        110,
+        120
+      ],
+      "trace_dot": [
+        123,
+        133
+      ],
+      "_beta_loss_to_float": [
+        135,
+        140
+      ],
+      "_beta_divergence": [
+        142,
+        146
+      ],
+      "frobenius_norm_first_column": [
+        148,
+        165
+      ],
+      "check_random_state": [
+        168,
+        198
+      ],
+      "_initialize_nmf": [
+        202,
+        262
+      ],
+      "_multiplicative_update_w": [
+        266,
+        342
+      ],
+      "_multiplicative_update_h": [
+        345,
+        382
+      ],
+      "_fit_multiplicative_update": [
+        385,
+        559
+      ]
+    }
+  },
+  "T0_source_identity": {
+    "reference": "SuNSTAMP-AD/replicate_13_1/src/new_supervised_final_run.py",
+    "reference_sha256": "6d3353637f1a05d3f67f77ca0c6c131936aa5e2aa78d2fc46444cc309430d8d1",
+    "reference_line_ranges": {
+      "EPSILON": [
+        20,
+        20
+      ],
+      "safe_sparse_dot": [
+        33,
+        86
+      ],
+      "squared_norm": [
+        88,
+        108
+      ],
+      "norm": [
+        110,
+        120
+      ],
+      "trace_dot": [
+        123,
+        133
+      ],
+      "_beta_loss_to_float": [
+        135,
+        140
+      ],
+      "_beta_divergence": [
+        142,
+        146
+      ],
+      "frobenius_norm_first_column": [
+        148,
+        165
+      ],
+      "check_random_state": [
+        168,
+        198
+      ],
+      "_initialize_nmf": [
+        202,
+        262
+      ],
+      "_multiplicative_update_w": [
+        266,
+        342
+      ],
+      "_multiplicative_update_h": [
+        345,
+        382
+      ],
+      "_fit_multiplicative_update": [
+        385,
+        559
+      ]
+    },
+    "compared_definitions": [
+      "EPSILON",
+      "safe_sparse_dot",
+      "squared_norm",
+      "_beta_loss_to_float",
+      "_beta_divergence",
+      "frobenius_norm_first_column",
+      "check_random_state",
+      "_initialize_nmf",
+      "_multiplicative_update_w",
+      "_multiplicative_update_h",
+      "_fit_multiplicative_update"
+    ],
+    "copies": [
+      {
+        "file": "SuNSTAMP-AD/replicate_13_1/result/received_from_MAB/replicate_13_1/src/nmf_final_2.py",
+        "sha256": "0e019ec2d9c7838d12ab063e7c164f58c4227c850aad2223ea89cf563189eb2b",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_13_1/src/nmf_final_2.py",
+        "sha256": "0595d2400985af4ed060d0fa2a56a599959a8326c69e66727fbf762675087f6f",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_13_2/result/received_from_MAB/replicate_13_2/src/nmf_final_2.py",
+        "sha256": "722beaee7aa55f8f04cf70f241f73c24f89ad4424cc0d059da5f1bd7e7ee2dea",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_13_2/src/nmf_final_2.py",
+        "sha256": "722beaee7aa55f8f04cf70f241f73c24f89ad4424cc0d059da5f1bd7e7ee2dea",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_1/result/received_from_MAB/replicate_8_1/src/nmf_final_2.py",
+        "sha256": "7bb8e6f21687c302ab120877b8374caf1a25296775ae190a6a4dc5f5c85ee663",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_1/src/nmf_final_2.py",
+        "sha256": "7bb8e6f21687c302ab120877b8374caf1a25296775ae190a6a4dc5f5c85ee663",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_2/result/received_from_MAB/replicate_8_2/src/nmf_final_2.py",
+        "sha256": "81b169fb3d2007606707cffca75531a9e7237f0be5a2176220f449deebab65e6",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_2/src/nmf_final_2.py",
+        "sha256": "81b169fb3d2007606707cffca75531a9e7237f0be5a2176220f449deebab65e6",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_3_1/src/nmf_final_2.py",
+        "sha256": "8cd8c59f1c1068b04023ed20fc1f7427a3d6b6b80b2c8fd4d0b93e192db7bb03",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_3_3/src/nmf_final_2.py",
+        "sha256": "372dfd189f35afc8e9dc6cf41d8cea078c9d4e6bb410ac245bb1ee407ac2a3d9",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_7_2/src/nmf_final_2.py",
+        "sha256": "d5bb74a2da2a20fb954630c3c9e23536ccfc1623767706490ec1dd79600744d3",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_7_3/src/nmf_final_2.py",
+        "sha256": "cabe9f2cb3533546b92997308b1ced699c562c4cb2348508925fc275097aca29",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          262,
+          338
+        ],
+        "lines_multiplicative_update_h": [
+          341,
+          378
+        ],
+        "lines_initialize_nmf": [
+          198,
+          258
+        ],
+        "lines_fit_multiplicative_update": [
+          381,
+          555
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_13_1/src/new_supervised_final_run.py",
+        "sha256": "6d3353637f1a05d3f67f77ca0c6c131936aa5e2aa78d2fc46444cc309430d8d1",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_13_2/src/new_supervised_final_run.py",
+        "sha256": "e7bb1c2162beff628194daad6b1e6e15b2df1520d51c7038b0c075932ff787a2",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_1/src/new_supervised_final_run.py",
+        "sha256": "fe0bbf6fc72a8f18f990ad3c401ce045ab616e2a24629029980d35ca1d34bd09",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-AD/replicate_8_2/src/new_supervised_final_run.py",
+        "sha256": "6233ee60938b3b0ee5b397611c0be610c48743dc9e101f2abc61cfa2a00c2884",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_3_1/src/new_supervised_final_run.py",
+        "sha256": "67f633035e7b81cead375e1997b5015fb483c5d1febd6e09e696310b4511214c",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_3_3/src/new_supervised_final_run.py",
+        "sha256": "6f459d09995bef26d0b3b2fcd741c1b6e13e20da58ba2975d2562e3b55dcee7a",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_7_2/src/new_supervised_final_run.py",
+        "sha256": "59a6a1da08093b6b5fa19a98f3248ecd4d37bee9f436e75eeca244b778adae67",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      },
+      {
+        "file": "SuNSTAMP-MI/replicate_7_3/src/new_supervised_final_run.py",
+        "sha256": "aa707e9e0e853c06917e62bed987baa7ea120a9055631a45ac71a2cd98b44d3a",
+        "identical_update_code": true,
+        "lines_multiplicative_update_w": [
+          266,
+          342
+        ],
+        "lines_multiplicative_update_h": [
+          345,
+          382
+        ],
+        "lines_initialize_nmf": [
+          202,
+          262
+        ],
+        "lines_fit_multiplicative_update": [
+          385,
+          559
+        ]
+      }
+    ],
+    "n_copies": 20,
+    "n_differing": 0,
+    "passed": true
+  },
+  "T1_driver_equivalence": {
+    "cases": 20,
+    "iterations": 50,
+    "driver_matches_original_fit": 20,
+    "final_run_vs_cv_script_identical": 20,
+    "passed": true
+  },
+  "T2_main_descent": {
+    "cases": 1000,
+    "half_step_checks": 400000,
+    "objective_increase_violations": 0,
+    "nonnegativity_violations": 0,
+    "nonfinite_values": 0,
+    "max_objective_increase_abs": 0.0,
+    "max_objective_increase_rel": 0.0,
+    "positive_increases_within_tolerance": 0,
+    "max_signed_change": -2.0122080209474934e-06,
+    "half_steps_with_exactly_unchanged_J": 0,
+    "passed": true,
+    "first_failures": [],
+    "iterations": 200,
+    "lambda_observed_range": [
+      1.0143739652827562e-06,
+      995.6168220438053
+    ],
+    "problems_with_all_zero_gene_column": 19
+  },
+  "T3_edge_cases_valid": {
+    "E1_all_zero_gene_columns": {
+      "cases": 30,
+      "half_step_checks": 12000,
+      "objective_increase_violations": 0,
+      "nonnegativity_violations": 0,
+      "nonfinite_values": 0,
+      "max_objective_increase_abs": 0.0,
+      "max_objective_increase_rel": 0.0,
+      "positive_increases_within_tolerance": 0,
+      "max_signed_change": -8.112073298427447e-06,
+      "half_steps_with_exactly_unchanged_J": 0,
+      "passed": true,
+      "first_failures": [],
+      "zero_columns_become_exactly_zero_and_next_denominator_zero": 30
+    },
+    "E2_small_initialization": {
+      "0.001": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -1.721361115869513e-07,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "1e-06": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -7.791609135665567e-09,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "1e-10": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": 0.0,
+        "half_steps_with_exactly_unchanged_J": 1,
+        "passed": true,
+        "first_failures": []
+      }
+    },
+    "E3_lambda_extremes": {
+      "1e-08": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -2.5865075208741928e-05,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "1e-06": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -2.5857437391252347e-05,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "0.01": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -1.6617362807558322e-05,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "1000": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -1.7948681652057985e-08,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      },
+      "10000": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 0.0,
+        "max_objective_increase_rel": 0.0,
+        "positive_increases_within_tolerance": 0,
+        "max_signed_change": -1.794031589952283e-10,
+        "half_steps_with_exactly_unchanged_J": 0,
+        "passed": true,
+        "first_failures": []
+      }
+    },
+    "E4_shapes": {
+      "shapes_tested_n_m_k": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          10,
+          7,
+          3
+        ],
+        [
+          25,
+          40,
+          8
+        ],
+        [
+          40,
+          3,
+          6
+        ]
+      ],
+      "shape_dtype_finite_ok": 7,
+      "w_update_returns_input_array_modified_in_place": 7,
+      "h_update_returns_input_array_modified_in_place": 7,
+      "passed": true
+    },
+    "E6_unchanged_objective": {
+      "k1_exact_fixed_point": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 1.439578707391016e-28,
+        "max_objective_increase_rel": 1.439578707391016e-16,
+        "positive_increases_within_tolerance": 5810,
+        "max_signed_change": 1.439578707391016e-28,
+        "half_steps_with_exactly_unchanged_J": 395,
+        "passed": true,
+        "first_failures": []
+      },
+      "k3_zero_unsupervised_columns": {
+        "cases": 30,
+        "half_step_checks": 12000,
+        "objective_increase_violations": 0,
+        "nonnegativity_violations": 0,
+        "nonfinite_values": 0,
+        "max_objective_increase_abs": 2.4503067422054373e-28,
+        "max_objective_increase_rel": 2.4503067422054373e-16,
+        "positive_increases_within_tolerance": 5424,
+        "max_signed_change": 2.4503067422054373e-28,
+        "half_steps_with_exactly_unchanged_J": 735,
+        "passed": true,
+        "first_failures": []
+      },
+      "max_abs_change_of_J_over_run": 2.317710317394265e-28,
+      "passed": true
+    },
+    "E5_nonnegativity_all_valid_runs": {
+      "half_step_checks": 532000,
+      "negative_entry_events": 0,
+      "passed": true
+    }
+  },
+  "T4_invalid_inputs_informational": {
+    "I1_negative_P": {
+      "cases": 30,
+      "cases_with_negative_W_after_one_update": 28
+    },
+    "I2_negative_X": {
+      "cases": 30,
+      "cases_with_negative_factor_entries": 30,
+      "cases_with_objective_increase_or_nonfinite": 18
+    },
+    "I3_zero_initial_entry": {
+      "cases": 30,
+      "entry_still_exactly_zero_after_50_iterations": 30
+    }
+  },
+  "T5_negative_control": {
+    "cases": 20,
+    "checks": 200,
+    "flagged": 168,
+    "passed": true
+  },
+  "totals_valid_inputs": {
+    "half_step_checks": 532000,
+    "objective_increase_violations": 0,
+    "nonnegativity_violations": 0,
+    "nonfinite_values": 0
+  },
+  "runtime_seconds": 5.95,
+  "all_valid_input_tests_passed": true
+}
