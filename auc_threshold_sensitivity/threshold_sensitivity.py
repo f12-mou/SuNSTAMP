@@ -35,7 +35,7 @@ DIRECTIONS = [
 
 
 def find_dir(parent: Path, name: str) -> Path:
-    """Case-insensitive lookup (the repository uses H_Matrices_13_1 and H_matrices_13_2)."""
+    """Case-insensitive lookup (older copies of the repository spell it H_matrices_13_2)."""
     for p in parent.iterdir():
         if p.name.lower() == name.lower():
             return p
