@@ -11,8 +11,8 @@ There's one subfolder per method and one notebook per sample, named `<method>-ad
 | Folder | Method | Group | How it uses P |
 |---|---|---|---|
 | `PlainNMF` | Plain NMF | Unsupervised | Not at all |
-| `PCARegression` | PCA + regression | Unsupervised (the components) | Only in the regression on top |
 | `NMFRegression` | NMF + regression | Supervised readout | NMF is blind to P, then a regression on P combines the factors |
+| `PCARegression` | PCA + regression | Supervised readout | PCA is blind to P, then a regression on P combines the components |
 | `PerGeneCorrelation` | Per-gene correlation | Supervised | To choose and weight genes |
 | `SupervisedPCA` | Supervised PCA | Supervised | To choose genes |
 | `ElasticNet` | Elastic net (non-negative) | Supervised | Regression on P |
@@ -43,14 +43,12 @@ All 32 notebooks follow the same steps.
 1. **Load** one sample (X, P and the cell positions) and print the library versions.
 2. **Step 1: choose the setting on hidden tissue.** The cells are grouped into 25 patches of neighboring cells (k-means on the positions, 4 restarts), and the patches are dealt into 5 folds. For each candidate setting, the method is fit on 4 folds and its prediction of P is scored on the fifth with a PCC. This rotates until every fold has been hidden once. The simplest setting whose mean score is within one standard error of the best mean is kept (the one-standard-error rule).
 3. **Refit** with the chosen setting on all cells of the sample.
-4. **PCC table** (second-to-last cell): the PCC of each output column (factor, component or score) with P, on all cells.
+4. **PCC table** (second-to-last cell): the PCC of each output column (factor or score) with P, on all cells.
 5. **Best PCC** (last cell): one number per notebook (see each method below for which one).
 
 Every random step uses seed 0: NMF starts, the k-means patches, dealing patches into folds, and NMFProfiler. A rerun gives the same numbers. Library versions on Kaggle: Python 3.13.18, NumPy 2.1.3, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.6.1, and `nmfprofiler` 0.3.2 for NMFProfiler.
 
-There are two kinds of numbers. The Step 1 score is measured on tissue the model didn't see. The PCC table and the best PCC are measured on the same cells the model was fit on, and those are the numbers in the main table below. For every method except Plain NMF and the PCA components, the table rows were fit using P on those same cells, so the in-sample number runs a bit high. The Step 1 score is the fairer one to compare between baselines.
-
-A note on wording: the NMFProfiler, Supervised PCA, Per-gene correlation and Elastic net notebooks print "largest absolute value, sign kept" under their best PCC. For the three single-score methods that's simply the score. For NMFProfiler it can differ from the reported value (see its section).
+There are two kinds of numbers. The Step 1 score is measured on tissue the model didn't see. The PCC table and the best PCC are measured on the same cells the model was fit on, and those are the numbers in the main table below. For every method except Plain NMF, the table rows were fit using P on those same cells, so the in-sample number runs a bit high. The Step 1 score is the fairer one to compare between baselines.
 
 ## The methods
 
@@ -66,16 +64,6 @@ NMF splits X into two smaller non-negative matrices, X ≈ W × H, with k factor
 - **Tuned:** k, tried at 5, 10, 20 and 30. Chosen: 10, 10, 5, 5.
 - **Fixed:** squared-error NMF with Lee-Seung multiplicative updates; random start abs(normal) × sqrt(mean(X) / k); at most 300 iterations; stops once the loss improves by less than 1e-5 of itself. Hidden cells are scored with H held fixed (at most 300 iterations, tolerance 1e-6). On AD the fits stopped after 141, 135, 87, 146 iterations.
 
-### PCA + regression
-
-PCA looks at X on its own, without P, and finds the n directions along which cells differ most. A regression then combines those n directions to get as close to P as it can. The main table lists it as "PCA (best component)", since the value reported there is a single component.
-
-- **Output:** the component scores (cells × n). The table lists each component's PCC with P. The regression's guess of P is what Step 1 scores, but it isn't a table row.
-- **Step 1 score:** the regression's prediction of P on the hidden cells.
-- **Reported PCC:** the largest PCC in size, shown without its sign. PCA can flip a component's sign for no reason (scikit-learn fixes the sign so that the gene loading largest in size is positive, which has nothing to do with P), so only the size means anything.
-- **Tuned:** n, tried at 5, 10, 20 and 50. Chosen: 10, 10, 10, 10.
-- **Fixed:** genes standardized; exact PCA (full SVD, nothing random); ridge regression with alpha 1.0 on standardized P.
-
 ### NMF + regression
 
 Two steps. First, plain NMF as above, blind to P. Then a regression of P on the k factors, with no negative weights, finds the mix of factors that comes closest to P.
@@ -85,6 +73,16 @@ Two steps. First, plain NMF as above, blind to P. Then a regression of P on the 
 - **Reported PCC:** the regression score's PCC, since it's the only output.
 - **Tuned:** k, tried at 5, 10, 20 and 30. Chosen: 20, 10, 5, 5.
 - **Fixed:** the NMF part as in Plain NMF; then non-negative least squares (`scipy.optimize.nnls`) of P on all factors, with the factors and P centered first so the regression has a free intercept.
+
+### PCA + regression
+
+PCA looks at X on its own, without P, and finds the n directions along which cells differ most. A ridge regression then combines those n directions to get as close to P as it can. This is principal component regression, one of the simpler supervised dimension-reduction methods.
+
+- **Output:** the regression score, one number per cell, so the table has a single row ("Regression score").
+- **Step 1 score:** the regression score on the hidden cells.
+- **Reported PCC:** the regression score's PCC, since it's the only output.
+- **Tuned:** n, tried at 5, 10, 20 and 50. Chosen: 10, 10, 10, 10.
+- **Fixed:** genes standardized; exact PCA (full SVD, nothing random); ridge regression with alpha 1.0 on standardized P.
 
 ### Per-gene correlation
 
@@ -122,9 +120,9 @@ A regression that rebuilds P from the genes, but it's pushed to use as few genes
 
 PLS (partial least squares) looks for combinations of genes that move with P. The first component is the single combination that follows P best, and each later component picks up what the earlier ones missed.
 
-- **Output:** the component scores (cells × components). The table lists each component's PCC with P. With one component the row is just called "Component".
-- **Step 1 score:** PLS's prediction of P on the hidden cells.
-- **Reported PCC:** the largest PCC in size, shown without its sign. As with PCA, scikit-learn sets each component's sign by a gene-weight convention, not by P.
+- **Output:** its prediction of P, which combines the components with regression weights, one number per cell, so the table has a single row ("PLS prediction").
+- **Step 1 score:** the PLS prediction on the hidden cells.
+- **Reported PCC:** the prediction's PCC, since it's the method's output.
 - **Tuned:** the number of components, tried at 1, 2, 3, 5 and 10. Chosen: 2, 2, 1, 1.
 - **Fixed:** genes and P scaled to unit variance; NIPALS with at most 500 iterations per component and tolerance 1e-6 (scikit-learn `PLSRegression`). With one target, each component finishes in a single iteration.
 
@@ -136,7 +134,7 @@ Paper: Mercadié et al., *NMFProfiler: a multi-omics integration method for samp
 
 - **Output:** W (cells × 2) and H (2 × genes). Factor 1 is the near factor and Factor 2 the far factor. The table lists both PCCs. The near factor rises with P and the far factor falls.
 - **Step 1 score:** the near factor on the hidden cells, scored with H held fixed.
-- **Reported PCC:** Factor 1, the near factor, in every sample, since it's the factor tied to high P. The notebook's last cell instead prints whichever factor is larger in size, with its sign. That's the far factor on 13 months replicate 2 (−0.433) and 8 months replicate 2 (−0.515). Both factors are in the NMFProfiler table below.
+- **Reported PCC:** Factor 1, the near factor, in every sample, since it's the factor tied to high P. Step 1 scores the same factor.
 - **Tuned:** the near/far cut-off, tried at the 0.75, 0.5 and 0.9 quantiles of P (the top 25%, 50% or 10% of cells are "near"), in that order. Chosen: 0.75, 0.75, 0.75, 0.75.
 - **Fixed:** `nmfprofiler` 0.3.2 with its default weights (gamma 0.01, lambda 0.001, mu 0.001, eta 1.0, alpha 2, sigma 1e-9, m_back 1); `random2` start; analytical solver; no backtracking; 2 factors; at most 1000 iterations; tolerance 1e-4. NMFProfiler scales each gene to [0, 1] on the training cells, and hidden cells get the same scaling. On AD the fits stopped after 188, 182, 166, 180 iterations.
 
@@ -152,26 +150,26 @@ The baseline rows come from these notebooks. The SuNSTAMP row doesn't: it's SuNS
 |---|---|---|---|---|---|
 | *Unsupervised* | | | | | |
 | Plain NMF | None | 0.283 | 0.176 | 0.329 | 0.358 |
-| PCA (best component) | None | 0.238 | 0.192 | 0.377 | 0.328 |
 | *Supervised readout* | | | | | |
 | NMF + regression | Regression of P on NMF factors | 0.414 | 0.301 | 0.454 | 0.462 |
+| PCA + regression | Regression of P on principal components | 0.423 | 0.389 | 0.507 | 0.511 |
 | *Supervised* | | | | | |
 | Per-gene correlation | Genes ranked by correlation with P | 0.350 | 0.257 | 0.424 | 0.354 |
 | Supervised PCA | Genes screened by correlation with P | 0.369 | 0.289 | 0.085 | 0.145 |
 | Elastic net | Regression on P | 0.448 | 0.317 | 0.571 | 0.442 |
-| PLS | Components fitted to P | 0.388 | 0.410 | *0.612* | *0.620* |
-| NMFProfiler | Supervised NMF, binarized P | *0.476* | *0.428* | 0.507 | 0.509 |
+| PLS | Components fitted to P | *0.543* | *0.555* | *0.612* | *0.620* |
+| NMFProfiler | Supervised NMF, binarized P | 0.476 | 0.428 | 0.507 | 0.509 |
 | SuNSTAMP | Supervised NMF, continuous P | **0.925** | **0.922** | **0.910** | **0.981** |
 
 ### Step 1 score at the chosen setting (hidden tissue)
 
-The mean PCC on the hidden folds for the chosen setting, ± one standard error over the 5 folds. This scores each method's prediction of P, which isn't always a table row: for PCA + regression and PLS it's the regression output, and for NMFProfiler it's the near factor. The full grids are in the per-method tables below.
+The mean PCC on the hidden folds for the chosen setting, ± one standard error over the 5 folds. Step 1 scores the same output each method reports (for Plain NMF, the factor that follows P best on the training cells). The full grids are in the per-method tables below.
 
 | Method | 13 m, rep 1 | 13 m, rep 2 | 8 m, rep 1 | 8 m, rep 2 |
 |---|---|---|---|---|
 | Plain NMF | 0.288 ± 0.020 | 0.167 ± 0.020 | 0.214 ± 0.055 | 0.305 ± 0.068 |
-| PCA + regression | 0.396 ± 0.018 | 0.324 ± 0.033 | 0.403 ± 0.052 | 0.476 ± 0.061 |
 | NMF + regression | 0.398 ± 0.029 | 0.233 ± 0.040 | 0.345 ± 0.057 | 0.412 ± 0.058 |
+| PCA + regression | 0.396 ± 0.018 | 0.324 ± 0.033 | 0.403 ± 0.052 | 0.476 ± 0.061 |
 | Per-gene correlation | 0.349 ± 0.028 | 0.196 ± 0.041 | 0.258 ± 0.070 | 0.331 ± 0.084 |
 | Supervised PCA | 0.362 ± 0.027 | 0.256 ± 0.032 | 0.102 ± 0.062 | 0.146 ± 0.045 |
 | Elastic net (non-negative) | 0.411 ± 0.023 | 0.261 ± 0.028 | 0.412 ± 0.048 | 0.392 ± 0.074 |
@@ -180,17 +178,16 @@ The mean PCC on the hidden folds for the chosen setting, ± one standard error o
 
 What stands out:
 
-- SuNSTAMP's supervised factor is well above every baseline in all four samples (0.910 to 0.981, against at most 0.620).
+- SuNSTAMP's supervised factor is well above every baseline in all four samples (0.910 to 0.981, against at most 0.620). PLS is the closest baseline in every sample.
 - On hidden tissue, PLS has the top baseline score on three samples (tied with PCA + regression on 13 months replicate 2), and Elastic net has it on 13 months replicate 1. The gaps between the top few baselines are mostly smaller than one standard error.
 - Plain NMF's best blind factor reaches 0.17 to 0.31 on hidden tissue. That's below every method that sees P, except Supervised PCA on the 8-month samples.
 - Supervised PCA falls to about 0.10 to 0.15 on both 8-month samples.
-- PCA's single components only reach 0.19 to 0.38, but its regression scores 0.32 to 0.48 on hidden tissue. So no single big direction in the data carries P, though a mix of them follows it fairly well.
 - Every method except Supervised PCA scores lowest on 13 months replicate 2.
 - In-sample numbers can sit well above the hidden-tissue score. For example, PLS on 8 months replicate 1 goes from 0.612 in-sample to 0.423 on hidden tissue.
 
 ### Tables for each method
 
-Part A is the full Step 1 grid: the mean ± standard error of the hidden-fold PCC over the 5 folds, with the chosen setting in bold. Part B is the PCC of every factor, component or score with P on all cells at the chosen setting, with the reported value in bold. A dash means that factor or component doesn't exist at the chosen setting.
+Part A is the full Step 1 grid: the mean ± standard error of the hidden-fold PCC over the 5 folds, with the chosen setting in bold. Part B is the PCC of every factor or score with P on all cells at the chosen setting, with the reported value in bold. A dash means that factor doesn't exist at the chosen setting.
 
 #### Plain NMF
 
@@ -213,27 +210,6 @@ Part A is the full Step 1 grid: the mean ± standard error of the hidden-fold PC
 | Factor 9 | 0.049 | 0.012 | – | – |
 | Factor 10 | −0.275 | −0.281 | – | – |
 
-#### PCA + regression
-
-| Components | 13 m, rep 1 | 13 m, rep 2 | 8 m, rep 1 | 8 m, rep 2 |
-|---|---|---|---|---|
-| *A. Step 1, hidden folds (mean ± SE)* | | | | |
-| 5 | 0.330 ± 0.024 | 0.182 ± 0.061 | 0.266 ± 0.076 | 0.445 ± 0.058 |
-| 10 | **0.396 ± 0.018** | **0.324 ± 0.033** | **0.403 ± 0.052** | **0.476 ± 0.061** |
-| 20 | 0.411 ± 0.019 | 0.332 ± 0.033 | 0.427 ± 0.052 | 0.507 ± 0.058 |
-| 50 | 0.415 ± 0.021 | 0.336 ± 0.030 | 0.440 ± 0.049 | 0.511 ± 0.058 |
-| *B. PCC with P on all cells* | | | | |
-| Component 1 | **−0.238** | −0.145 | −0.058 | −0.046 |
-| Component 2 | −0.060 | −0.020 | −0.021 | −0.020 |
-| Component 3 | 0.131 | 0.085 | 0.015 | 0.004 |
-| Component 4 | 0.183 | 0.163 | −0.163 | −0.325 |
-| Component 5 | −0.062 | −0.034 | **−0.377** | **0.328** |
-| Component 6 | −0.081 | −0.151 | 0.234 | 0.091 |
-| Component 7 | −0.054 | −0.098 | 0.141 | −0.103 |
-| Component 8 | 0.011 | −0.131 | −0.074 | −0.001 |
-| Component 9 | 0.032 | −0.089 | 0.061 | −0.094 |
-| Component 10 | 0.231 | **−0.192** | 0.002 | 0.132 |
-
 #### NMF + regression
 
 | Rank k | 13 m, rep 1 | 13 m, rep 2 | 8 m, rep 1 | 8 m, rep 2 |
@@ -245,6 +221,18 @@ Part A is the full Step 1 grid: the mean ± standard error of the hidden-fold PC
 | 30 | 0.404 ± 0.019 | 0.222 ± 0.033 | 0.352 ± 0.052 | 0.432 ± 0.068 |
 | *B. PCC with P on all cells* | | | | |
 | Regression score | **0.414** | **0.301** | **0.454** | **0.462** |
+
+#### PCA + regression
+
+| Components | 13 m, rep 1 | 13 m, rep 2 | 8 m, rep 1 | 8 m, rep 2 |
+|---|---|---|---|---|
+| *A. Step 1, hidden folds (mean ± SE)* | | | | |
+| 5 | 0.330 ± 0.024 | 0.182 ± 0.061 | 0.266 ± 0.076 | 0.445 ± 0.058 |
+| 10 | **0.396 ± 0.018** | **0.324 ± 0.033** | **0.403 ± 0.052** | **0.476 ± 0.061** |
+| 20 | 0.411 ± 0.019 | 0.332 ± 0.033 | 0.427 ± 0.052 | 0.507 ± 0.058 |
+| 50 | 0.415 ± 0.021 | 0.336 ± 0.030 | 0.440 ± 0.049 | 0.511 ± 0.058 |
+| *B. PCC with P on all cells* | | | | |
+| Regression score | **0.423** | **0.389** | **0.507** | **0.511** |
 
 #### Per-gene correlation
 
@@ -297,8 +285,7 @@ Part A is the full Step 1 grid: the mean ± standard error of the hidden-fold PC
 | 5 | 0.336 ± 0.028 | 0.261 ± 0.023 | 0.399 ± 0.042 | 0.427 ± 0.044 |
 | 10 | 0.307 ± 0.028 | 0.241 ± 0.018 | 0.354 ± 0.042 | 0.380 ± 0.045 |
 | *B. PCC with P on all cells* | | | | |
-| Component 1 | 0.380 | −0.374 | **−0.612** | **0.620** |
-| Component 2 | **0.388** | **0.410** | – | – |
+| PLS prediction | **0.543** | **0.555** | **0.612** | **0.620** |
 
 #### NMFProfiler
 
