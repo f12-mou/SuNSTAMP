@@ -1,8 +1,7 @@
 import numbers
 import pandas as pd
 import time
-from numpy import product, sqrt
-from itertools import product
+from numpy import sqrt
 import numpy as np
 import scipy.sparse as sp
 from scipy import linalg, sparse
