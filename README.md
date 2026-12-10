@@ -47,6 +47,9 @@ This repository contains replicate analyses organized in a folder-wise structure
 Other top-level folders:
 - `Figure_Generation/`: one folder per figure panel (Figures 1–4 and Supplementary Figures S1–S4). See [`FIGURE_REPRODUCTION.md`](FIGURE_REPRODUCTION.md).
 - `SuNSTAMP-AD/additional_analysis/`, `SuNSTAMP-AD/plot_table.py`, `SuNSTAMP-MI/correlation-MI_3.py`: cross-replicate summary scripts (see [Additional scripts](#additional-scripts)).
+- `baseline_pcc_comparison/`: PCC with the plaque signal for eight baseline methods on the four AD samples, one notebook per method and sample with saved outputs. See [`baseline_pcc_comparison/README.md`](baseline_pcc_comparison/README.md).
+- `convergence_unit_tests/`: unit tests on synthetic data checking that the SuNSTAMP multiplicative updates never increase the objective. See [`convergence_unit_tests/README.md`](convergence_unit_tests/README.md).
+- `auc_threshold_sensitivity/`: cross-replicate AUC of the 13-month AD gene signatures at plaque-distance thresholds from 10 to 100 units. See [`auc_threshold_sensitivity/README.md`](auc_threshold_sensitivity/README.md).
 
 In the script variables, the time point is stored in a variable named `months` for both datasets; for MI it denotes days post-MI (3 or 7).
 
@@ -406,7 +409,7 @@ These are the final rank and lambda for each sample (Supplementary Table S2 of t
 | AD 8 months, rep. 1 | `SuNSTAMP-AD/replicate_8_1` | 14 | 1.75e-5 | `result/W_Matrices_8_1/output_W_matrix_rank_14_1.75e-05_8_1.csv`, `result/H_Matrices_8_1/output_H_matrix_first_row_rank_14_1.75e-05_8_1.csv` |
 | AD 8 months, rep. 2 | `SuNSTAMP-AD/replicate_8_2` | 14 | 1.75e-5 | `..._rank_14_1.75e-05_8_2.csv` |
 | AD 13 months, rep. 1 | `SuNSTAMP-AD/replicate_13_1` | 10 | 3e-5 | `..._rank_10_3e-05_13_1.csv` |
-| AD 13 months, rep. 2 | `SuNSTAMP-AD/replicate_13_2` | 14 | 2.75e-5 | `..._rank_14_2.75e-05_13_2.csv` (folders `W_matrices_13_2`, `H_matrices_13_2`) |
+| AD 13 months, rep. 2 | `SuNSTAMP-AD/replicate_13_2` | 14 | 2.75e-5 | `..._rank_14_2.75e-05_13_2.csv` |
 | MI day 3, rep. 1 | `SuNSTAMP-MI/replicate_3_1` | 9 | 500 | `..._rank_9_500.0_3_1.csv`; also `result/final_result/W_3_1.csv`, `H_3_1.csv` |
 | MI day 3, rep. 3 | `SuNSTAMP-MI/replicate_3_3` | 12 | 500 | `..._rank_12_500.0_3_3.csv`; also `result/final_result/` |
 | MI day 7, rep. 2 | `SuNSTAMP-MI/replicate_7_2` | 9 | 8 | `..._rank_9_8.0_7_2.csv`; also `result/final_result/` |
